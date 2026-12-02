@@ -1,0 +1,328 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: rgba(237, 226, 226, 0.92);
+  color: #202b3c;
+}
+
+.dashboard {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 16px;
+}
+
+.dashboard-title {
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 267px 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* LEFT SIDEBAR */
+
+.sidebar {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 43px;
+  border: 1px solid #e5e5e5;
+  background: #f9fafb;
+  border-radius: 30px;
+  padding: 0 13px;
+  color: #8b929e;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 13px;
+  color: #333;
+}
+
+.search-box input::placeholder {
+  color: #a2a7b0;
+}
+
+.search-button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 9px;
+  border: none;
+  border-radius: 20px;
+  background: #7489e6;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.search-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  font-size: 12px;
+  color: #dc2626;
+  margin-top: 10px;
+}
+
+.current-weather {
+  margin-top: 55px;
+}
+
+.current-weather h1 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.current-weather p {
+  font-size: 14px;
+  color: #777f8b;
+  margin-bottom: 35px;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #777f8b;
+}
+
+/* RIGHT CONTENT */
+
+.weather-content {
+  background: white;
+  border-radius: 20px;
+  padding: 20px;
+  min-width: 0;
+}
+
+/* TABS */
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 1px solid #eeeeee;
+  margin-bottom: 19px;
+}
+
+.tabs button {
+  background: transparent;
+  border: none;
+  padding: 3px 0 12px;
+  font-size: 12px;
+  color: #9298a5;
+  cursor: pointer;
+  position: relative;
+}
+
+.tabs button.active {
+  color: #7288e6;
+  font-weight: 600;
+}
+
+.tabs button.active::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 100%;
+  bottom: 0;
+  left: 0;
+  background: #7288e6;
+}
+
+/* WEATHER GRID */
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+
+/* WEATHER CARDS */
+
+.weather-card {
+  grid-column: span 2;
+  background: #7489e6;
+  color: white;
+  border-radius: 14px;
+  min-height: 97px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card-heading svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.weather-card h2 {
+  font-size: 20px;
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+.weather-card > p {
+  font-size: 11px;
+  color: #f0f1ff;
+  line-height: 1.5;
+}
+
+/* TEMPERATURE CHART */
+
+.temperature-chart {
+  margin-top: 12px;
+  width: 100%;
+  height: 140px;
+  display: none;
+  grid-row: span 6;
+}
+
+/* SUN AND MOON */
+.wide-card {
+  min-height: 107px;
+}
+
+/* SUN CARD */
+.sun-card {
+  grid-column: 1 / span 3;
+}
+
+/* MOON CARD */
+.moon-card {
+  grid-column: 4 / span 3;
+}
+
+
+/* Sun card ko new row ke first half mein rakhega */
+.wide-card:first-of-type {
+  grid-column: 1 / span 3;
+}
+
+.sun-moon-details {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.sun-moon-details p {
+  font-size: 11px;
+  color: #e7eaff;
+  margin-bottom: 9px;
+}
+
+.sun-moon-details h3 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+
+
+/* SELECTED DAY */
+
+.selected-day {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #858b95;
+}
+
+.selected-day strong {
+  color: #303a49;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 750px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+  }
+
+  .current-weather {
+    margin-top: 25px;
+  }
+
+  .weather-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .weather-card,
+  .sun-card,
+  .moon-card {
+    grid-column: span 1;
+  }
+  .weather-card:has(.temperature-chart) {
+  grid-column: 1 / -1;
+}
+}
+
+@media (max-width: 450px) {
+  .weather-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-card,
+  .sun-card,
+  .moon-card {
+    grid-column: span 1;
+  }
+
+  .dashboard-title {
+    font-size: 21px;
+  }
+
+  .weather-content {
+    padding: 14px;
+  }
+}
+.weather-date {
+  margin-top: 12px;
+  font-size: 13px;
+  color: #777f8b;
+  font-weight: 500;
+}
+/* FULL WIDTH TEMPERATURE HISTORY */
+
+.temperature-history-card {
+  grid-column: 1 / -1;
+  width: 100%;
+}
